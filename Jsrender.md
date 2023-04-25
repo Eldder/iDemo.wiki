@@ -45,6 +45,17 @@ group data render & prepend to table before datatables made
       ];
 
       $('#example2').prepend($('#personTemplate').render({ group: title }));
+
+
+      for (let index = 0; index < 25; index++) {
+        var p1 = Math.ceil(Math.random() * 50 + 10);
+        var p2 = Math.ceil(Math.random() * 50 + 10);
+        var max = Math.max(p1, p2);
+        var min = Math.min(p1, p2);
+        $('tbody').append(`<tr><td>${index + 1}</td><td>${p1}</td><td>${p2}</td><td class="tx-warning">${max}</td><td class="tx-warning">${min}</td><td class="text-primary">${p1 + p2}</td><td>成功</td></tr>`);
+      }
+
+      $('#example2').DataTable({});
 ~~~
 
 Demo after datatables made
